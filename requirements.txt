@@ -1,0 +1,5 @@
+# requirements.txt
+streamlit>=1.40.0
+assemblyai==0.24.0
+elevenlabs==2.16.0
+requests==2.31.0

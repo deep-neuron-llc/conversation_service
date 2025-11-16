@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  voice-ai-assistant:
+    build: .
+    ports:
+      - "8501:8501"
+    environment:
+      - ASSEMBLYAI_KEY=${ASSEMBLYAI_KEY}
+      - LLM_URL=${LLM_URL}
+      - LLM_BEARER=${LLM_BEARER}
+      - ELEVENLABS_KEY=${ELEVENLABS_KEY}
+      - ELEVENLABS_VOICE_ID=${ELEVENLABS_VOICE_ID:-21m00Tcm4TlvDq8ikWAM}
+    volumes:
+      - ./app.py:/app/app.py
+    restart: unless-stopped
